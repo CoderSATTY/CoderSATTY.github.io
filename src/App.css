@@ -599,6 +599,13 @@ footer p {
   transform: none;
 }
 
+.meteors {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
 .meteor {
   position: absolute;
   top: 2%;
@@ -608,8 +615,6 @@ footer p {
   background: linear-gradient(90deg, #fff, #a4d4ff80 32%, transparent);
   opacity: 0;
   animation: streak 8s 0.55s linear infinite;
-  pointer-events: none;
-  z-index: -1;
 }
 .meteor:before {
   content: "";
@@ -624,22 +629,32 @@ footer p {
     0 0 6px 2px #8ac6ff,
     0 0 20px 4px #2485ff80;
 }
-.second {
+.meteor.second {
   left: 24%;
-  top: 31%;
-  animation-delay: 2.6s;
-  animation-duration: 9s;
+  top: 40%;
+  animation-delay: 2.55s;
 }
-.third {
-  left: 94%;
-  top: 29%;
-  animation-delay: 4.4s;
+.meteor.third {
+  left: 96%;
+  top: 27%;
+  animation-delay: 4.55s;
 }
-.fourth {
+.meteor.fourth {
   left: 45%;
-  top: -2%;
-  animation-delay: 6.2s;
-  animation-duration: 10s;
+  top: 5%;
+  animation-delay: 6.55s;
+}
+@media (max-width: 760px) {
+  .meteor {
+    top: 9%;
+  }
+  .meteor.third {
+    left: 107%;
+    top: 54%;
+  }
+  .meteor.fourth {
+    top: 11%;
+  }
 }
 @keyframes streak {
   0% {

@@ -268,14 +268,16 @@ export default function App() {
           </a>
         </nav>
       </header>
+      <div className="meteors" aria-hidden="true">
+        <i className="meteor" />
+        <i className="meteor second" />
+        <i className="meteor third" />
+        <i className="meteor fourth" />
+      </div>
       <FlightPath />
       <main>
         <section id="home">
           <div className="opening">
-            <i className="meteor" aria-hidden="true" />
-            <i className="meteor second" aria-hidden="true" />
-            <i className="meteor third" aria-hidden="true" />
-            <i className="meteor fourth" aria-hidden="true" />
             <div className="pitch">
               <h1 aria-label="Satyam Ashtikar">
                 <span className="signature" aria-hidden="true">

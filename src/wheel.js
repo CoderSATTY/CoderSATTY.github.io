@@ -1,6 +1,7 @@
 // Ease large wheel notches. High-resolution trackpads and touch keep native inertia.
 export function easeWheel(reduce, request) {
   let active = false,
+    position = 0,
     destination = 0,
     previous = 0;
   function cancel() {
@@ -8,14 +9,15 @@ export function easeWheel(reduce, request) {
   }
   function advance(now) {
     if (!active) return;
-    const delta = destination - scrollY;
+    const delta = destination - position;
     const dt = Math.max(1, Math.min(40, now - previous));
     previous = now;
     const fraction = 1 - Math.exp(-dt / 68);
-    // A subpixel step can round back to the same scroll position at 120 Hz.
-    const done = Math.abs(delta) * fraction < 0.55;
+    // Accumulate fractions independently of the browser's pixel rounding.
+    const done = Math.abs(delta) < 0.5;
+    position = done ? destination : position + delta * fraction;
     window.scrollTo({
-      top: done ? destination : scrollY + delta * fraction,
+      top: position,
       behavior: "instant",
     });
     active = !done;
@@ -32,25 +34,28 @@ export function easeWheel(reduce, request) {
       Math.abs(e.deltaX) > Math.abs(e.deltaY)
     )
       return;
+    // Display scaling can introduce tiny errors in whole wheel notches.
+    const notch = Math.round(e.deltaY);
     if (
       e.deltaMode === 0 &&
-      (Math.abs(e.deltaY) < 60 || !Number.isInteger(e.deltaY))
+      (Math.abs(notch) < 60 || Math.abs(e.deltaY - notch) > 0.001)
     ) {
       cancel();
       return;
     }
     e.preventDefault();
     const amount =
-      e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? innerHeight : 1);
-    const start =
-      active && Math.sign(amount) === Math.sign(destination - scrollY)
-        ? destination
-        : scrollY;
+      e.deltaMode === 0
+        ? notch
+        : e.deltaY * (e.deltaMode === 1 ? 32 : innerHeight);
+    if (!active || Math.sign(amount) !== Math.sign(destination - position)) {
+      position = destination = scrollY;
+    }
     destination = Math.max(
       0,
       Math.min(
         document.documentElement.scrollHeight - innerHeight,
-        start + amount,
+        destination + amount,
       ),
     );
     if (!active) previous = performance.now() - 8;
