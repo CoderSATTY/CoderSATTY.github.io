@@ -107,21 +107,15 @@ function Media({ item }) {
             />
           </div>
         ) : (
-          <a
+          <img
             className="joshScreen"
-            href={item.links[0]}
-            target="_blank"
-            rel="noreferrer"
-          >
-            <img
-              src={image}
-              alt="JoSH AI counselling assistant welcome page"
-              width="2080"
-              height="1480"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
+            src={image}
+            alt="JoSH AI counselling assistant welcome page"
+            width="2080"
+            height="1480"
+            loading="lazy"
+            decoding="async"
+          />
         )}
         <a
           className="postRef"

@@ -566,6 +566,7 @@ footer p {
   grid-template-columns: 1.14fr 1fr;
 }
 #josh .panel {
+  border: 0;
   grid-template-columns: 1fr 1.16fr;
 }
 #josh .story {
@@ -585,14 +586,9 @@ footer p {
 }
 .joshScreen {
   display: block;
-  border-radius: 12px;
-  overflow: hidden;
-  outline-offset: -3px;
-}
-.joshScreen img {
-  display: block;
   width: 100%;
   height: auto;
+  border: 0;
 }
 .postRef {
   align-self: center;
@@ -639,9 +635,6 @@ footer p {
     font-size: 12px;
     gap: 5px;
     padding: 8px 0 0;
-  }
-  #josh .joshScreen {
-    border-radius: 5px;
   }
 }
 #stockhunt .panel {
