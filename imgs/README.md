@@ -25,7 +25,7 @@ Use JPG, JPEG, PNG, WebP, AVIF, GIF, SVG, MP4 or WebM. Images open full-size. Fo
 
 ## Preview sources
 
-Edigen and Insurge use public LinkedIn embeds. StockHunt and JoSH AI use self-hosted summaries from `src/journey.js` because LinkedIn blocks guest access. The ALLEN and campus galleries use photoOrder in src/journey.js to reorder the numbered files. Attira and the Addverb article use project artwork from public/imgs.
+Edigen and Insurge use public LinkedIn embeds. StockHunt displays the internship certificate from 05-stockhunt. JoSH AI uses the media-only LinkedIn preview of the original launch post. The ALLEN and campus galleries use photoOrder in src/journey.js to reorder the numbered files. Attira and the Addverb article use project artwork from public/imgs.
 
 - HackSync uses a text-only SVG wordmark. The old college cover is archived outside the active gallery.
 - [Flipkart GRiD 8.0 logo](https://mycareernet.co/events/flipkart-earlycareers-grid-8-0/)

@@ -565,6 +565,25 @@ footer p {
   .panel:has(.postPreview) {
   grid-template-columns: 1.14fr 1fr;
 }
+.media.postImages {
+  display: grid;
+  align-items: center;
+  height: auto;
+  background: #090909;
+}
+.postImages iframe {
+  width: 100%;
+  height: 361px;
+  border: 0;
+  display: block;
+}
+#stockhunt .gallery[data-count="1"] {
+  height: auto;
+  min-height: 0;
+  align-self: center;
+  aspect-ratio: 1301 / 976;
+  width: 100%;
+}
 .postPreview {
   background: transparent;
   display: flex;
@@ -586,75 +605,13 @@ footer p {
 .postControls button:hover {
   color: #fff;
 }
-.postPreview iframe,
-.publicPost {
+.postPreview iframe {
   border: 0;
   border-radius: 12px;
   width: 100%;
   height: clamp(410px, 55svh, 520px);
   background: #fff;
   display: block;
-}
-.publicPost {
-  display: grid;
-  grid-template-rows: auto minmax(150px, 1fr);
-  overflow-y: auto;
-  color-scheme: light;
-  color: #191919;
-}
-.postCopy {
-  padding: 20px;
-}
-.postCopy small {
-  display: block;
-  color: #626262;
-  margin: 2px 0 16px;
-}
-.postCopy p {
-  font-size: 15px;
-  color: inherit;
-  line-height: 1.5;
-}
-.postCopy p + p {
-  margin-top: 12px;
-}
-.postCopy button {
-  font: inherit;
-  color: #555;
-  border: 0;
-  padding: 0;
-  cursor: pointer;
-  background: transparent;
-}
-.postCopy button:hover {
-  text-decoration: underline;
-}
-.postArt {
-  display: block;
-  width: 100%;
-  min-height: 0;
-  height: 100%;
-  object-fit: contain;
-}
-.stockArt {
-  display: grid;
-  place-content: center;
-  text-align: center;
-  color: white;
-  background:
-    radial-gradient(ellipse at 70% 120%, #62281a, transparent 65%), #101114;
-}
-.stockArt strong {
-  font-size: clamp(36px, 4vw, 64px);
-  letter-spacing: -0.055em;
-}
-.stockArt span {
-  color: #ff844f;
-}
-.stockArt small {
-  text-transform: uppercase;
-  font-size: 11px;
-  letter-spacing: 0.18em;
 }
 .entry:focus-within .panel {
   opacity: 1;
@@ -1210,8 +1167,7 @@ footer {
   .postControls button {
     font-size: 12px;
   }
-  .postPreview iframe,
-  .publicPost {
+  .postPreview iframe {
     height: clamp(370px, 55svh, 475px);
   }
   .resourcePreview {
