@@ -245,6 +245,20 @@ footer p {
   font-size: 14px;
   font-weight: 600;
 }
+.codingProfiles {
+  flex-wrap: wrap;
+  row-gap: 10px;
+  margin-bottom: 14px;
+}
+@media (max-width: 420px) {
+  .profiles.codingProfiles {
+    font-size: 13px;
+    gap: 10px 14px;
+  }
+  .codingProfiles a {
+    gap: 5px;
+  }
+}
 .profiles svg {
   font-size: 17px;
 }
@@ -557,7 +571,9 @@ footer p {
 }
 .postControls button {
   color: #ccc;
-  font: 600 13px Manrope, sans-serif;
+  font:
+    600 13px Manrope,
+    sans-serif;
   background: none;
   border: 0;
   cursor: pointer;

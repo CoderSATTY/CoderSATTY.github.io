@@ -6,6 +6,7 @@ import {
   FiGithub,
   FiLinkedin,
 } from "react-icons/fi";
+import { SiLeetcode, SiCodeforces } from "react-icons/si";
 import Metrics from "./Metrics";
 import { journey } from "./journey";
 import { Moon, FlightPath, Starfield } from "./Space";
@@ -294,6 +295,26 @@ export default function App() {
             {email}
             <FiArrowUpRight />
           </a>
+          <div className="profiles codingProfiles">
+            <a
+              href="https://leetcode.com/u/WhileTrueSatty/"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="LeetCode @WhileTrueSatty"
+              title="LeetCode"
+            >
+              <SiLeetcode aria-hidden="true" /> @WhileTrueSatty
+            </a>
+            <a
+              href="https://codeforces.com/profile/Satty80085"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Codeforces @Satty80085"
+              title="Codeforces"
+            >
+              <SiCodeforces aria-hidden="true" /> @Satty80085
+            </a>
+          </div>
           <Profiles />
         </div>
 
