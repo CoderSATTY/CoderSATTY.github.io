@@ -566,72 +566,90 @@ footer p {
   grid-template-columns: 1.14fr 1fr;
 }
 #josh .panel {
-  display: block;
+  grid-template-columns: 1fr 1.16fr;
 }
-@media (min-width: 761px) {
-  #josh .story {
-    display: grid;
-    grid-template-columns: 0.9fr 1.2fr;
-    gap: 12px 4%;
-    align-items: center;
-  }
-  #josh .date {
-    align-self: end;
-  }
-  #josh h2 {
-    align-self: start;
-    margin: 0;
-  }
-  #josh p {
-    grid-column: 2;
-    grid-row: 1 / 3;
-  }
+#josh .story {
+  padding-right: 6%;
 }
-/* Keep the native five-image mosaic in its wide layout, even on phones. */
-.media.postImages {
+/* Show only the launch screen in the top-left tile of the native embed. */
+#josh .joshScreen {
+  position: relative;
+  align-self: center;
   container-type: inline-size;
-  aspect-ratio: 964 / 426;
+  display: block;
   width: 100%;
-  height: auto;
   min-height: 0;
+  height: auto;
+  aspect-ratio: 624 / 254;
   background: #1c1f32;
+  border-radius: 10px;
+  outline-offset: -3px;
 }
-.postImages iframe {
+.joshScreen iframe {
   position: absolute;
   inset: 0;
-  width: 964px;
+  width: 1250px;
   height: 426px;
   border: 0;
-  transform-origin: top left;
-  transform: scale(tan(atan2(100cqw, 964px)));
-}
-#stockhunt .gallery[data-count="1"] {
-  min-height: 0;
-  width: 100%;
-  background: white;
-}
-/* The paper spans roughly 25–78% of the original screenshot. */
-#stockhunt .photo img {
-  position: absolute;
-  left: -52%;
-  top: 0;
-  width: 199%;
-  aspect-ratio: 1301 / 976;
-  height: auto;
-  transform: translateY(-2.5%);
-  clip-path: inset(6.6% 0 0);
-}
-#stockhunt .photo::after {
-  content: "";
-  position: absolute;
-  inset: 86% 0 0;
-  background: linear-gradient(transparent, white);
   pointer-events: none;
+  transform-origin: top left;
+  transform: scale(tan(atan2(100cqw, 624px)));
+}
+@media (min-width: 761px) {
+  #josh .panel {
+    padding-right: clamp(20px, 2vw, 40px);
+  }
 }
 @media (max-width: 760px) {
-  #stockhunt .gallery[data-count="1"] {
-    height: auto;
-    aspect-ratio: 1.32;
+  #josh .panel {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 14px 12px;
+    padding: 22px 18px;
+  }
+  #josh .story {
+    display: contents;
+  }
+  #josh h2 {
+    margin: 0;
+    font-size: clamp(19px, 5.3vw, 30px);
+    overflow-wrap: anywhere;
+  }
+  #josh .date,
+  #josh p {
+    grid-column: 1 / -1;
+  }
+  #josh .joshScreen {
+    grid-column: 2;
+    grid-row: 2;
+    border-radius: 5px;
+  }
+}
+#stockhunt .panel {
+  grid-template-columns: 1fr 1fr;
+}
+#stockhunt .certificate {
+  background: white;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 0;
+  scrollbar-width: thin;
+  scrollbar-color: #999 #f7f7f7;
+  outline-offset: -3px;
+  color-scheme: light;
+}
+/* Align the portrait page within the original screenshot; exclude the viewer margins. */
+.certificate img {
+  position: absolute;
+  left: -48%;
+  width: 192%;
+  height: auto;
+  top: 0;
+  display: block;
+}
+@media (max-width: 760px) {
+  #stockhunt .certificate {
+    height: clamp(225px, 65vw, 350px);
   }
 }
 .postPreview {
@@ -742,7 +760,7 @@ footer p {
   .entry {
     --size: min(59vw, 980px);
   }
-  .entry:has(.gallery, .resourcePreview, .postImages) {
+  .entry:has(.gallery, .resourcePreview, .joshScreen, .certificate) {
     --size: min(67vw, 1120px);
   }
   .story {

@@ -24,6 +24,17 @@ export function easeWheel(reduce, request) {
     if (active) request();
   }
   function wheel(e) {
+    // Keep wheel and trackpad input inside the certificate until its edge.
+    const paper = e.target.closest?.(".certificate");
+    if (
+      paper &&
+      (e.deltaY < 0
+        ? paper.scrollTop > 0
+        : paper.scrollTop + paper.clientHeight < paper.scrollHeight - 1)
+    ) {
+      cancel();
+      return;
+    }
     if (
       !e.cancelable ||
       reduce.matches ||

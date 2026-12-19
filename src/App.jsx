@@ -76,14 +76,21 @@ function PostPreview({ item }) {
 function Media({ item }) {
   if (item.post?.mediaOnly) {
     return (
-      <div className="media postImages">
+      <a
+        className="media joshScreen"
+        href={item.links[0]}
+        aria-label="Open JoSH AI"
+        target="_blank"
+        rel="noreferrer"
+      >
         <iframe
+          tabIndex={-1}
+          aria-hidden="true"
           src={`https://www.linkedin.com/embed/feed/update/urn:li:${item.post.urn}?compact=1`}
-          title={item.title + " — project screenshots"}
+          title="JoSH AI welcome page"
           loading="lazy"
-          allowFullScreen
         />
-      </div>
+      </a>
     );
   }
   if (item.post) return <PostPreview item={item} />;
@@ -98,6 +105,25 @@ function Media({ item }) {
             .replace(/(?:-[123])?\.[^.]+$/, "") === item.id),
     )
     .slice(0, 3);
+  if (item.id === "stockhunt") {
+    return (
+      <div
+        className="media certificate"
+        tabIndex={0}
+        role="region"
+        aria-label="Scroll to read the StockHunt certificate"
+      >
+        <img
+          src={assets[files[0]]}
+          alt={item.alts[0]}
+          width="1301"
+          height="976"
+          loading="lazy"
+          decoding="async"
+        />
+      </div>
+    );
+  }
   const order = item.photoOrder ?? [1, 2, 3];
   if (item.preview) {
     const { image, width, height, link, title, source, action } = item.preview;
