@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-labelledby="title">
+  <title id="title">HackSync</title>
+  <defs>
+    <linearGradient id="ink" x2="1" y2="1">
+      <stop stop-color="#191f2c"/>
+      <stop offset="1" stop-color="#080a10"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#ink)" d="M0 0h640v360H0z"/>
+  <text x="320" y="214" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="118" letter-spacing="-6" fill="#fff" transform="translate(30 0) skewX(-8)">Hack<tspan fill="#93c8ff">Sync</tspan></text>
+</svg>

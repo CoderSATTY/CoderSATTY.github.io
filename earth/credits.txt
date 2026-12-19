@@ -1,0 +1,11 @@
+Earth day, cloud and night maps by Solar System Scope
+https://www.solarsystemscope.com/textures/
+Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+
+Original 8K maps resized to 4096 × 2048 and encoded as WebP.
+The fallback globe was rendered from these maps with simulated atmospheric lighting.
+
+Moon map by Solar System Scope, https://www.solarsystemscope.com/textures/
+Creative Commons Attribution 4.0 International, https://creativecommons.org/licenses/by/4.0/
+8K Moon map projected onto a sphere, lit and rendered for wide and narrow screens.
