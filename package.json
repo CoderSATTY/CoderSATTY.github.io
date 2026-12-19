@@ -9,7 +9,7 @@
     "lint": "eslint .",
     "preview": "vite preview",
     "predeploy": "npm run build",
-    "deploy": "gh-pages -d dist -b portfolio-pages"
+    "deploy": "node node_modules/gh-pages/bin/gh-pages.js -d dist -b portfolio-pages --nojekyll -s \"{*,assets/**,earth/**,imgs/attira.png,imgs/cobot.png,imgs/insurge-certificate.png}\""
   },
   "dependencies": {
     "@lobehub/icons": "^5.10.0",
