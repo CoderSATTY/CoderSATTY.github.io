@@ -565,24 +565,74 @@ footer p {
   .panel:has(.postPreview) {
   grid-template-columns: 1.14fr 1fr;
 }
-.media.postImages {
-  display: grid;
-  align-items: center;
-  height: auto;
-  background: #090909;
-}
-.postImages iframe {
-  width: 100%;
-  height: 361px;
-  border: 0;
+#josh .panel {
   display: block;
 }
-#stockhunt .gallery[data-count="1"] {
+@media (min-width: 761px) {
+  #josh .story {
+    display: grid;
+    grid-template-columns: 0.9fr 1.2fr;
+    gap: 12px 4%;
+    align-items: center;
+  }
+  #josh .date {
+    align-self: end;
+  }
+  #josh h2 {
+    align-self: start;
+    margin: 0;
+  }
+  #josh p {
+    grid-column: 2;
+    grid-row: 1 / 3;
+  }
+}
+/* Keep the native five-image mosaic in its wide layout, even on phones. */
+.media.postImages {
+  container-type: inline-size;
+  aspect-ratio: 964 / 426;
+  width: 100%;
   height: auto;
   min-height: 0;
-  align-self: center;
-  aspect-ratio: 1301 / 976;
+  background: #1c1f32;
+}
+.postImages iframe {
+  position: absolute;
+  inset: 0;
+  width: 964px;
+  height: 426px;
+  border: 0;
+  transform-origin: top left;
+  transform: scale(tan(atan2(100cqw, 964px)));
+}
+#stockhunt .gallery[data-count="1"] {
+  min-height: 0;
   width: 100%;
+  background: white;
+}
+/* The paper spans roughly 25–78% of the original screenshot. */
+#stockhunt .photo img {
+  position: absolute;
+  left: -52%;
+  top: 0;
+  width: 199%;
+  aspect-ratio: 1301 / 976;
+  height: auto;
+  transform: translateY(-2.5%);
+  clip-path: inset(6.6% 0 0);
+}
+#stockhunt .photo::after {
+  content: "";
+  position: absolute;
+  inset: 86% 0 0;
+  background: linear-gradient(transparent, white);
+  pointer-events: none;
+}
+@media (max-width: 760px) {
+  #stockhunt .gallery[data-count="1"] {
+    height: auto;
+    aspect-ratio: 1.32;
+  }
 }
 .postPreview {
   background: transparent;
@@ -692,7 +742,7 @@ footer p {
   .entry {
     --size: min(59vw, 980px);
   }
-  .entry:has(.gallery, .resourcePreview) {
+  .entry:has(.gallery, .resourcePreview, .postImages) {
     --size: min(67vw, 1120px);
   }
   .story {
