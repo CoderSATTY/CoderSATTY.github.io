@@ -24,65 +24,35 @@ export function Moon() {
   );
 }
 
-export function Starfield() {
-  const ref = useRef(null);
-  useEffect(() => {
-    const canvas = ref.current;
-    const stars = Array.from({ length: 1450 }, () => [
-      Math.random(),
-      Math.random(),
-      Math.random() ** 3,
-    ]);
-    const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-    let frame, view;
-    function draw() {
-      frame = 0;
-      const { ctx, w, h } = view;
-      ctx.clearRect(0, 0, w, h);
-      const scroll = reduced.matches ? 0 : scrollY;
-      const time = reduced.matches ? 0 : performance.now() * 0.001;
-      ctx.fillStyle = "#fff";
-      const count = Math.min(stars.length, Math.ceil((w * h) / 1100));
-      for (let i = 0; i < count; i++) {
-        const [u, v, z] = stars[i];
-        const span = h + 80;
-        const x = u * w + Math.sin(time * 0.17 + v * 10) * z * 9,
-          y =
-            ((((v * span - time * z * 2 - scroll * (0.05 + z * 0.28)) % span) +
-              span) %
-              span) -
-            40;
-        const r = 0.45 + z * 1.35;
-        ctx.globalAlpha =
-          0.21 + z * (0.5 + 0.26 * Math.sin(time * 1.3 + u * 256));
-        ctx.fillRect(x, y, r, r);
-        if (z > 0.982) {
-          ctx.fillRect(x - 3, y, 8, 0.7);
-          ctx.fillRect(x, y - 3, 0.7, 8);
-        }
+function createStarfield() {
+  const stars = Array.from({ length: 1450 }, () => [
+    Math.random(),
+    Math.random(),
+    Math.random() ** 3,
+  ]);
+  return function drawStars({ ctx, w, h }, scroll, time) {
+    ctx.clearRect(0, 0, w, h);
+    ctx.fillStyle = "#fff";
+    const count = Math.min(stars.length, Math.ceil((w * h) / 1100));
+    for (let i = 0; i < count; i++) {
+      const [u, v, z] = stars[i];
+      const span = h + 80;
+      const x = u * w + Math.sin(time * 0.17 + v * 10) * z * 9,
+        y =
+          ((((v * span - time * z * 2 - scroll * (0.05 + z * 0.28)) % span) +
+            span) %
+            span) -
+          40;
+      const r = 0.45 + z * 1.35;
+      ctx.globalAlpha =
+        0.21 + z * (0.5 + 0.26 * Math.sin(time * 1.3 + u * 256));
+      ctx.fillRect(x, y, r, r);
+      if (z > 0.982) {
+        ctx.fillRect(x - 3, y, 8, 0.7);
+        ctx.fillRect(x, y - 3, 0.7, 8);
       }
     }
-    const scroll = () => {
-      if (!frame) frame = requestAnimationFrame(draw);
-    };
-    const ro = new ResizeObserver(() => {
-      view = surface(canvas, 1);
-      draw();
-    });
-    ro.observe(canvas);
-    view = surface(canvas, 1);
-    const timer = setInterval(() => {
-      if (!reduced.matches && !document.hidden) scroll();
-    }, 50);
-    window.addEventListener("scroll", scroll, { passive: true });
-    return () => {
-      clearInterval(timer);
-      cancelAnimationFrame(frame);
-      ro.disconnect();
-      window.removeEventListener("scroll", scroll);
-    };
-  }, []);
-  return <canvas className="stars" aria-hidden="true" ref={ref} />;
+  };
 }
 
 // Sample the loaded typefaces once per layout. Each particle keeps its
@@ -211,13 +181,13 @@ function geometry(w, h, travel) {
     w * 0.98,
     end + h * 0.04,
     w * (mobile ? 0.95 : 0.83),
-    end + span * 0.58,
+    end + span * (mobile ? 0.77 : 0.58),
   );
   curve(
-    w * (mobile ? 0.96 : 0.71),
+    w * (mobile ? 0.94 : 0.71),
     end + span * (mobile ? 0.95 : 0.89),
     w * 0.5,
-    horizon - span * (mobile ? 0.085 : 0.14),
+    horizon - span * (mobile ? 0.035 : 0.14),
     w * 0.5,
     horizon + 32,
   );
@@ -260,12 +230,16 @@ function trace(stroke, x0, y0, x1, y1, x2, y2, x3, y3, t) {
 }
 
 export function FlightPath() {
+  const stars = useRef(null);
   const planet = useRef(null);
   const ref = useRef(null);
   useEffect(() => {
     const el = ref.current,
       reduce = matchMedia("(prefers-reduced-motion: reduce)");
-    const stopWheel = easeWheel(reduce);
+    const wheel = easeWheel(reduce, request);
+    const drawStars = createStarfield();
+    let starView,
+      lastStars = -Infinity;
     const globeLayer = planet.current;
     const canvas = globeLayer.querySelector("canvas");
     const earth = createEarth(canvas, request);
@@ -284,11 +258,19 @@ export function FlightPath() {
       view,
       path,
       previous = -1;
-    function paint() {
+    function paint(now) {
       frame = 0;
+      // Apply the wheel delta before sampling the position for every layer.
+      wheel.advance(now);
       const { ctx, w, h } = view,
         { points, marks } = path;
       const scroll = scrollY;
+      const moving = previous !== scroll;
+      const time = reduce.matches ? 0 : now * 0.001;
+      if (moving || (!reduce.matches && now - lastStars >= 48)) {
+        drawStars(starView, reduce.matches ? 0 : scroll, time);
+        lastStars = now;
+      }
       const p = reduce.matches ? 0 : clamp(scroll / travel);
       const sweep = clamp(p / 0.445);
 
@@ -304,7 +286,6 @@ export function FlightPath() {
       const bottom = top + 2 * r;
       globeLayer.hidden = bottom < -r * 0.17 || scroll >= travel + h;
       if (!globeLayer.hidden) {
-        const time = reduce.matches ? 0 : performance.now() * 0.001;
         // Compositor transforms follow every scroll frame, independently
         // of the small changes in surface rotation and light.
         globeLayer.style.transform =
@@ -321,8 +302,8 @@ export function FlightPath() {
           earth &&
           (!warmed || opacity > 0) &&
           (!warmed ||
-            time - lastDraw >= (earth.software ? 0.044 : 0.032) ||
-            reduce.matches)
+            (moving && !earth.software) ||
+            time - lastDraw >= (earth.software ? 0.044 : 0.032))
         ) {
           const dt = reduce.matches ? 0 : Math.min(0.06, time - lastDraw);
           rotation += dt * (0.0015 + 0.014 * pull);
@@ -330,7 +311,7 @@ export function FlightPath() {
           lastDraw = time;
         }
         if (warmed) canvas.style.opacity = opacity;
-        if (earth && opacity > 0 && !reduce.matches) request();
+        if (warmed && opacity > 0 && !reduce.matches) request();
       }
       // Idle globe rotation does not change the title, spline or card positions.
       if (previous === scroll) return;
@@ -346,8 +327,9 @@ export function FlightPath() {
           ? marks.at(-1).d
           : distanceAt(marks, end, scroll);
       const incoming = smooth(clamp((p - 0.2) / 0.31));
-      const outgoing = clamp(
-        (scroll - travel * 0.535) / (marks[0].y - travel * 0.535),
+      // Match the zero starting speed of the first journey segment.
+      const outgoing = smooth(
+        clamp((scroll - travel * 0.535) / (marks[0].y - travel * 0.535)),
       );
       if (d > 0 || incoming > 0) {
         const stroke = new Path2D();
@@ -469,6 +451,7 @@ export function FlightPath() {
     function resize() {
       travel = Math.max(1, intro.offsetHeight - opening.offsetHeight);
       view = surface(el, 1.25);
+      starView = surface(stars.current, 1);
       path = geometry(view.w, view.h, travel);
       dots = reduce.matches
         ? []
@@ -476,6 +459,10 @@ export function FlightPath() {
       previous = -1;
       request();
     }
+    // Keep the distant stars moving slowly when the globe is offscreen.
+    const idle = setInterval(() => {
+      if (!reduce.matches && !document.hidden && !frame) request();
+    }, 50);
     const ro = new ResizeObserver(resize);
     ro.observe(document.body);
     ro.observe(el);
@@ -487,7 +474,8 @@ export function FlightPath() {
     return () => {
       document.fonts.removeEventListener("loadingdone", resize);
       earth?.dispose();
-      stopWheel();
+      clearInterval(idle);
+      wheel.dispose();
       ro.disconnect();
       window.removeEventListener("scroll", request);
       reduce.removeEventListener("change", resize);
@@ -496,6 +484,7 @@ export function FlightPath() {
   }, []);
   return (
     <>
+      <canvas ref={stars} className="stars" aria-hidden="true" />
       <canvas ref={ref} className="flight" aria-hidden="true" />
       <div className="earth" ref={planet} aria-hidden="true">
         <canvas />

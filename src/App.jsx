@@ -9,7 +9,7 @@ import {
 import { SiLeetcode, SiCodeforces } from "react-icons/si";
 import Metrics from "./Metrics";
 import { journey } from "./journey";
-import { Moon, FlightPath, Starfield } from "./Space";
+import { Moon, FlightPath } from "./Space";
 import "./App.css";
 
 const assets = import.meta.glob(
@@ -152,13 +152,22 @@ function Media({ item }) {
   return null;
 }
 const email = "sattyashtikar@gmail.com";
-function Profiles() {
+function Profiles({ children }) {
   return (
     <div className="profiles">
-      <a href="https://github.com/CoderSATTY" target="_blank" rel="noreferrer">
+      {children}
+      <a
+        aria-label="GitHub"
+        title="GitHub"
+        href="https://github.com/CoderSATTY"
+        target="_blank"
+        rel="noreferrer"
+      >
         <FiGithub /> GitHub
       </a>
       <a
+        aria-label="LinkedIn"
+        title="LinkedIn"
         href="https://www.linkedin.com/in/satyam-ashtikar/"
         target="_blank"
         rel="noreferrer"
@@ -237,7 +246,6 @@ export default function App() {
           </a>
         </nav>
       </header>
-      <Starfield />
       <FlightPath />
       <main>
         <section id="home">
@@ -295,7 +303,7 @@ export default function App() {
             {email}
             <FiArrowUpRight />
           </a>
-          <div className="profiles codingProfiles">
+          <Profiles>
             <a
               href="https://leetcode.com/u/WhileTrueSatty/"
               target="_blank"
@@ -314,8 +322,7 @@ export default function App() {
             >
               <SiCodeforces aria-hidden="true" /> @Satty80085
             </a>
-          </div>
-          <Profiles />
+          </Profiles>
         </div>
 
         <a href="#home" className="return">
