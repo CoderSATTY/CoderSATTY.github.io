@@ -54,7 +54,7 @@ function Description({ text, links }) {
 function PostPreview({ item }) {
   const { post } = item;
   const [full, setFull] = useState(false);
-  const id = "linkedin-" + item.id;
+  const id = "post-" + item.id;
   return (
     <div className="media postPreview">
       <div className="postControls">
@@ -67,13 +67,48 @@ function PostPreview({ item }) {
           {full ? "Hide text" : "Show text"}
         </button>
       </div>
-      <iframe
-        id={id}
-        src={`https://www.linkedin.com/embed/feed/update/urn:li:${post.urn}${full ? "" : "?collapsed=1"}`}
-        title={item.title + " — LinkedIn post"}
-        loading="lazy"
-        allowFullScreen
-      />
+      {post.urn ? (
+        <iframe
+          id={id}
+          src={`https://www.linkedin.com/embed/feed/update/urn:li:${post.urn}${full ? "" : "?collapsed=1"}`}
+          title={item.title + " — LinkedIn post"}
+          loading="lazy"
+          allowFullScreen
+        />
+      ) : (
+        <div className="publicPost" id={id}>
+          <div className="postCopy">
+            <strong>Satyam Ashtikar</strong>
+            <small>{post.summary}</small>
+            <p>
+              {post.lead}{" "}
+              {!full && (
+                <button type="button" onClick={() => setFull(true)}>
+                  …more
+                </button>
+              )}
+            </p>
+            {full && <p>{post.detail}</p>}
+          </div>
+          {post.image ? (
+            <img
+              className="postArt"
+              src={post.image}
+              width="384"
+              height="384"
+              alt="JoSAA Counselling Helper"
+              loading="lazy"
+            />
+          ) : (
+            <div className="postArt stockArt">
+              <strong>
+                Stock<span>Hunt</span>
+              </strong>
+              <small>Algorithmic trading</small>
+            </div>
+          )}
+        </div>
+      )}
     </div>
   );
 }

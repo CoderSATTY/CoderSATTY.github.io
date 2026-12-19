@@ -51,7 +51,11 @@ export const journey = [
     title: "My first internship",
     body: "As a **Software Engineer Intern** at **StockHunt**, I replaced paid market feeds with a pipeline handling **5,000+ updates a second** in under **20 ms**, cutting costs by **60%**. I also built a backtesting engine for over **5 million** data points.",
     post: {
-      urn: "ugcPost:7353846965048074241",
+      // LinkedIn returns 404 for signed-out visitors (ugcPost:7353846965048074241).
+      summary: "Internship summary · July 2025",
+      lead: "At StockHunt, I tested whether financial news could help predict the direction of a stock’s next move.",
+      detail:
+        "I used FinBERT to score the sentiment of news stories and combined those scores with price momentum. Then I tested the strategy against historical data using the backtesting engine I built during my internship.",
     },
   },
   {
@@ -62,7 +66,12 @@ export const journey = [
     body: "A year after counselling, I built the [JoSH AI](0) frontend. Our team manually curated official opening and closing ranks by category, plus placement data. Students at **ALLEN**, **Bakliwal** and other centres could compare IITs and NITs and follow a live news feed.",
     links: ["https://josh-ai-gilt.vercel.app"],
     post: {
-      urn: "ugcPost:7336016796598108160",
+      // LinkedIn returns 404 for signed-out visitors (ugcPost:7336016796598108160).
+      summary: "Project summary · June 2025",
+      lead: "“Which branches could I get with my rank?” That’s one of the questions JoSH AI helps students answer.",
+      detail:
+        "I built the interface for JoSH AI. Students could ask about a specific category, compare branches across institutes and check placement data without switching between cutoff tables and college websites.",
+      image: "/imgs/joshai.webp",
     },
   },
   {

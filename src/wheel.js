@@ -24,6 +24,17 @@ export function easeWheel(reduce, request) {
     if (active) request();
   }
   function wheel(e) {
+    // Let an expanded post scroll until the reader reaches its boundary.
+    const post = e.target.closest?.(".publicPost");
+    if (
+      post &&
+      (e.deltaY < 0
+        ? post.scrollTop > 0
+        : post.scrollTop + post.clientHeight < post.scrollHeight - 1)
+    ) {
+      cancel();
+      return;
+    }
     if (
       !e.cancelable ||
       reduce.matches ||

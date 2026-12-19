@@ -5,6 +5,12 @@ import { easeWheel } from "./wheel";
 const clamp = (x) => Math.max(0, Math.min(1, x));
 const smooth = (x) => x * x * (3 - 2 * x);
 
+// Ease in by distance, so reversing the scroll retraces the same opening.
+function introProgress(fraction) {
+  const t = clamp(fraction);
+  return t * (0.55 + 0.45 * t);
+}
+
 function surface(canvas, limit = 1.6) {
   const { clientWidth: w, clientHeight: h } = canvas;
   const ratio = Math.min(devicePixelRatio, limit);
@@ -271,7 +277,7 @@ export function FlightPath() {
         drawStars(starView, reduce.matches ? 0 : scroll, time);
         lastStars = now;
       }
-      const p = reduce.matches ? 0 : clamp(scroll / travel);
+      const p = reduce.matches ? 0 : introProgress(scroll / travel);
       const sweep = clamp(p / 0.445);
 
       const pull = smooth(clamp(p / 0.405));
@@ -329,7 +335,7 @@ export function FlightPath() {
       const incoming = smooth(clamp((p - 0.2) / 0.31));
       // Match the zero starting speed of the first journey segment.
       const outgoing = smooth(
-        clamp((scroll - travel * 0.535) / (marks[0].y - travel * 0.535)),
+        clamp((p - 0.535) / (introProgress(marks[0].y / travel) - 0.535)),
       );
       if (d > 0 || incoming > 0) {
         const stroke = new Path2D();
@@ -413,9 +419,7 @@ export function FlightPath() {
       }
       ctx.globalAlpha = 1;
       if (previous <= travel || scroll <= travel) {
-        const progress = reduce.matches
-          ? 0
-          : smooth(clamp(scroll / (travel * 0.42)));
+        const progress = smooth(clamp(p / 0.42));
         intro.style.setProperty("--progress", progress);
         actions.inert = progress > 0.37;
         const edge = (sweep / 0.59) * 100;
