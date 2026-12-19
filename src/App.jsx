@@ -218,6 +218,17 @@ export default function App() {
   useEffect(() => {
     const target = document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView({ behavior: "instant" });
+    // Web fonts can change line breaks across the journey during a cold load.
+    function alignContact() {
+      if (location.hash !== "#contact") return;
+      document.fonts.ready.then(() => {
+        if (location.hash === "#contact") {
+          document.getElementById("contact").scrollIntoView({ block: "end" });
+        }
+      });
+    }
+    alignContact();
+    window.addEventListener("hashchange", alignContact);
     const elements = document.querySelectorAll("main > section, footer");
     const observer = new IntersectionObserver(
       (entries) => {
@@ -228,7 +239,10 @@ export default function App() {
       { rootMargin: "-40% 0px -40% 0px" },
     );
     elements.forEach((e) => observer.observe(e));
-    return () => observer.disconnect();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("hashchange", alignContact);
+    };
   }, []);
   return (
     <>
