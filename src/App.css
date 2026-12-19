@@ -571,31 +571,43 @@ footer p {
 #josh .story {
   padding-right: 6%;
 }
-/* Show only the launch screen in the top-left tile of the native embed. */
-#josh .joshScreen {
-  position: relative;
-  align-self: center;
-  container-type: inline-size;
-  display: block;
-  width: 100%;
+.media.referencedMedia {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
   min-height: 0;
   height: auto;
-  aspect-ratio: 624 / 254;
-  background: #1c1f32;
-  border-radius: 10px;
+  background: transparent;
+}
+#josh .referencedMedia {
+  align-self: center;
+  width: 100%;
+}
+.joshScreen {
+  display: block;
+  border-radius: 12px;
+  overflow: hidden;
   outline-offset: -3px;
 }
-.joshScreen iframe {
-  position: absolute;
-  inset: 0;
-  width: 1250px;
-  height: 426px;
-  border: 0;
-  pointer-events: none;
-  transform-origin: top left;
-  transform: scale(tan(atan2(100cqw, 624px)));
+.joshScreen img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.postRef {
+  align-self: center;
+  padding: 12px 0;
+  font-size: 13px;
+  font-weight: 600;
+  color: #ccc;
+}
+.postRef:hover {
+  color: white;
 }
 @media (min-width: 761px) {
+  #josh .referencedMedia {
+    padding-top: clamp(16px, 1.5vw, 26px);
+  }
   #josh .panel {
     padding-right: clamp(20px, 2vw, 40px);
   }
@@ -619,9 +631,16 @@ footer p {
   #josh p {
     grid-column: 1 / -1;
   }
-  #josh .joshScreen {
+  #josh .referencedMedia {
     grid-column: 2;
     grid-row: 2;
+  }
+  #josh .postRef {
+    font-size: 12px;
+    gap: 5px;
+    padding: 8px 0 0;
+  }
+  #josh .joshScreen {
     border-radius: 5px;
   }
 }
@@ -629,6 +648,8 @@ footer p {
   grid-template-columns: 1fr 1fr;
 }
 #stockhunt .certificate {
+  position: relative;
+  flex: 1 0 235px;
   background: white;
   overflow-x: hidden;
   overflow-y: auto;
@@ -649,7 +670,7 @@ footer p {
 }
 @media (max-width: 760px) {
   #stockhunt .certificate {
-    height: clamp(225px, 65vw, 350px);
+    flex-basis: clamp(225px, 65vw, 350px);
   }
 }
 .postPreview {

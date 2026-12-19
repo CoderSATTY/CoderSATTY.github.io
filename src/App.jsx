@@ -74,25 +74,6 @@ function PostPreview({ item }) {
 }
 
 function Media({ item }) {
-  if (item.post?.mediaOnly) {
-    return (
-      <a
-        className="media joshScreen"
-        href={item.links[0]}
-        aria-label="Open JoSH AI"
-        target="_blank"
-        rel="noreferrer"
-      >
-        <iframe
-          tabIndex={-1}
-          aria-hidden="true"
-          src={`https://www.linkedin.com/embed/feed/update/urn:li:${item.post.urn}?compact=1`}
-          title="JoSH AI welcome page"
-          loading="lazy"
-        />
-      </a>
-    );
-  }
   if (item.post) return <PostPreview item={item} />;
   const files = mediaPaths
     .filter(
@@ -105,22 +86,53 @@ function Media({ item }) {
             .replace(/(?:-[123])?\.[^.]+$/, "") === item.id),
     )
     .slice(0, 3);
-  if (item.id === "stockhunt") {
+  if (item.postRef) {
+    const image = assets[files[0]];
     return (
-      <div
-        className="media certificate"
-        tabIndex={0}
-        role="region"
-        aria-label="Scroll to read the StockHunt certificate"
-      >
-        <img
-          src={assets[files[0]]}
-          alt={item.alts[0]}
-          width="1301"
-          height="976"
-          loading="lazy"
-          decoding="async"
-        />
+      <div className="media referencedMedia">
+        {item.id === "stockhunt" ? (
+          <div
+            className="certificate"
+            tabIndex={0}
+            role="region"
+            aria-label="Scroll to read the StockHunt certificate"
+          >
+            <img
+              src={image}
+              alt={item.alts[0]}
+              width="1301"
+              height="976"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+        ) : (
+          <a
+            className="joshScreen"
+            href={item.links[0]}
+            target="_blank"
+            rel="noreferrer"
+          >
+            <img
+              src={image}
+              alt="JoSH AI counselling assistant welcome page"
+              width="2080"
+              height="1480"
+              loading="lazy"
+              decoding="async"
+            />
+          </a>
+        )}
+        <a
+          className="postRef"
+          href={item.postRef}
+          target="_blank"
+          rel="noreferrer"
+          aria-label={item.title + " on LinkedIn"}
+        >
+          <FiLinkedin aria-hidden="true" /> LinkedIn post{" "}
+          <FiArrowUpRight aria-hidden="true" />
+        </a>
       </div>
     );
   }

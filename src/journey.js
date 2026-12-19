@@ -50,6 +50,8 @@ export const journey = [
     date: "May – July 2025 · StockHunt",
     title: "My first internship",
     body: "As a **Software Engineer Intern** at **StockHunt**, I replaced paid market feeds with a pipeline handling **5,000+ updates a second** in under **20 ms**, cutting costs by **60%**. I also built a backtesting engine for over **5 million** data points.",
+    postRef:
+      "https://www.linkedin.com/feed/update/urn:li:ugcPost:7353846965048074241/",
     alts: ["StockHunt internship completion certificate"],
   },
   {
@@ -59,10 +61,8 @@ export const journey = [
     title: "JoSH AI for JoSAA counselling",
     body: "A year after counselling, I built the [JoSH AI](0) frontend. Our team manually curated official opening and closing ranks by category, plus placement data. Students at **ALLEN**, **Bakliwal** and other centres could compare IITs and NITs and follow a live news feed.",
     links: ["https://josh-ai-gilt.vercel.app"],
-    post: {
-      urn: "ugcPost:7336012207932997634",
-      mediaOnly: true,
-    },
+    postRef:
+      "https://www.linkedin.com/feed/update/urn:li:activity:7336012209401094144/",
   },
   {
     id: "edigen",
