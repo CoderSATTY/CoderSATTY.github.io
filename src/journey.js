@@ -89,6 +89,8 @@ export const journey = [
     ],
     preview: {
       image: "/imgs/attira.png",
+      width: 1920,
+      height: 1025,
       link: 1,
       title: "Attira AI · Virtual fitting room",
       action: "Visit website",
@@ -148,6 +150,8 @@ export const journey = [
     ],
     preview: {
       image: "/imgs/cobot.png",
+      width: 979,
+      height: 548,
       link: 0,
       source: "Addverb · 28 Apr 2026 · 5 min read",
       title:

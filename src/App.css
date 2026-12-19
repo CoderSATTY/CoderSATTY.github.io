@@ -249,7 +249,7 @@ footer p {
   white-space: nowrap;
   gap: clamp(16px, 2vw, 28px);
 }
-@media (max-width: 680px) {
+@media (max-width: 840px) {
   .contactCopy .profiles {
     font-size: clamp(11px, 3.25vw, 14px);
     gap: clamp(8px, 3vw, 18px);
@@ -693,6 +693,39 @@ footer {
   grid-template-rows: 1fr auto;
   align-items: center;
 }
+/* Contact targets the end even when the footer exceeds one viewport. */
+#contact {
+  position: absolute;
+  bottom: 0;
+  height: 1px;
+}
+.journeyEnd {
+  position: absolute;
+  right: 15vw;
+  top: 50%;
+  transform: translateY(-50%) rotate(-4deg);
+  font:
+    400 clamp(30px, 3.8vw, 78px) / 1.08 Allura,
+    cursive;
+  text-align: right;
+}
+@media (min-width: 761px) {
+  .journeyEnd span {
+    display: block;
+  }
+  footer .contactCopy p {
+    max-width: min(45ch, 46vw);
+  }
+}
+@media (max-width: 760px) {
+  .journeyEnd {
+    position: static;
+    transform: none;
+    padding-right: 10vw;
+    margin-top: clamp(10px, 2svh, 24px);
+    font-size: clamp(24px, 6.5vw, 40px);
+  }
+}
 .contactCopy {
   position: relative;
   z-index: 1;
@@ -933,6 +966,7 @@ footer {
 .lunar {
   position: relative;
   isolation: isolate;
+  padding-bottom: env(safe-area-inset-bottom);
   min-height: clamp(248px, 37svh, 540px);
   display: grid;
   align-items: center;
@@ -942,7 +976,7 @@ footer {
   grid-template-columns: 1fr 1.1fr 1.4fr 1.35fr 1fr 1fr;
   margin: 0 3vw;
   position: relative;
-  padding: 5svh 0 1svh;
+  padding: 5svh 0 max(28px, 5svh);
   text-shadow:
     0 2px 6px #000,
     0 0 18px #000;
@@ -1031,7 +1065,7 @@ footer {
   .metrics {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     row-gap: 3svh;
-    padding: 60px 0 27px;
+    padding: 60px 0 38px;
   }
   .metrics > div:nth-child(2) {
     order: -3;
@@ -1086,7 +1120,7 @@ footer {
     min-height: max(244px, 39svh);
   }
   .metrics {
-    padding: 46px 0 22px;
+    padding: 46px 0 32px;
     row-gap: 2svh;
   }
 }

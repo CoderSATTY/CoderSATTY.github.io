@@ -93,7 +93,7 @@ function Media({ item }) {
     .slice(0, 3);
   const order = item.photoOrder ?? [1, 2, 3];
   if (item.preview) {
-    const { image, link, title, source, action } = item.preview;
+    const { image, width, height, link, title, source, action } = item.preview;
     return (
       <a
         className="media resourcePreview"
@@ -101,7 +101,14 @@ function Media({ item }) {
         target="_blank"
         rel="noreferrer"
       >
-        <img src={image} alt="" loading="lazy" decoding="async" />
+        <img
+          src={image}
+          width={width}
+          height={height}
+          alt=""
+          loading="lazy"
+          decoding="async"
+        />
         <div>
           {source && <small>{source}</small>}
           <strong>{title}</strong>
@@ -215,7 +222,8 @@ export default function App() {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries)
-          if (entry.isIntersecting) setActive(entry.target.id);
+          if (entry.isIntersecting)
+            setActive(entry.target.dataset.section || entry.target.id);
       },
       { rootMargin: "-40% 0px -40% 0px" },
     );
@@ -291,7 +299,7 @@ export default function App() {
           ))}
         </section>
       </main>
-      <footer id="contact">
+      <footer data-section="contact">
         <div className="contactCopy">
           <div className="kicker">Contact</div>
           <h2>Let’s talk.</h2>
@@ -323,6 +331,9 @@ export default function App() {
               <SiCodeforces aria-hidden="true" /> @Satty80085
             </a>
           </Profiles>
+          <div className="journeyEnd">
+            <span>And the journey</span> continues…
+          </div>
         </div>
 
         <a href="#home" className="return">
@@ -332,6 +343,7 @@ export default function App() {
           <Moon />
           <Metrics />
         </div>
+        <span id="contact" aria-hidden="true" />
       </footer>
     </>
   );
